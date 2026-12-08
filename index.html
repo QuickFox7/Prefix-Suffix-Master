@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="英語の接頭辞・語根・接尾辞を学べる学習アプリ">
+<title>英単語パーツ学習｜Prefix・Root・Suffix</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#182235;--muted:#64748b;--line:#e3e8f0;--blue:#315bd6;--blue2:#eaf0ff;--green:#13795b;--red:#b42318;--gold:#fff5d8;--shadow:0 8px 28px #1b2a4410}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+header{background:linear-gradient(120deg,#172c58,#315bd6);color:white;padding:28px 18px 24px} .wrap{max-width:1080px;margin:auto;padding:0 18px}
+h1{font-size:clamp(24px,4vw,36px);margin:0 0 6px}header p{margin:0;color:#e4eaff}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+nav button,.btn{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 15px;border-radius:12px;font-weight:650;cursor:pointer}
+nav button.active,.btn.primary{background:var(--blue);border-color:var(--blue);color:white}
+button:focus,input:focus,select:focus{outline:3px solid #9bb4ff;outline-offset:2px}
+.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:var(--shadow)}
+h2{font-size:22px;margin:0 0 12px}h3{font-size:17px;margin:18px 0 8px}.muted{color:var(--muted)}.small{font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f7f9fd;border-radius:14px;padding:14px}.stat strong{display:block;font-size:25px;color:var(--blue)}
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.pill{font-size:12px;border-radius:99px;padding:3px 9px;background:var(--blue2);color:#2949a5;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f7f9fd}
+
+.tablewrap{overflow-x:auto;overflow-y:hidden;border:1px solid var(--line);border-radius:12px;position:relative;scrollbar-width:auto;scrollbar-color:#8995a8 #edf0f5;overscroll-behavior-inline:contain}
+.tablewrap::-webkit-scrollbar{height:12px}
+.tablewrap::-webkit-scrollbar-track{background:#edf0f5;border-radius:99px}
+.tablewrap::-webkit-scrollbar-thumb{background:#8995a8;border:3px solid #edf0f5;border-radius:99px}
+.hscroll-shell{position:relative;margin:8px 0 14px;min-width:0}
+.hscroll-shell .tablewrap{margin:0}
+.hscroll-fade{position:absolute;z-index:5;top:1px;right:1px;bottom:13px;width:48px;pointer-events:none;border-radius:0 11px 0 0;background:linear-gradient(90deg,transparent,rgba(49,91,214,.22));opacity:0;transition:opacity .18s}
+.hscroll-shell.has-more-right .hscroll-fade{opacity:1}
+.hscroll-hint{margin:6px 2px 0;text-align:center;color:var(--muted);font-size:12px;line-height:1.4}
+.hscroll-cue{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);padding:9px 14px;border-radius:99px;background:#172c58e8;color:#fff;font-size:12px;font-weight:650;white-space:nowrap;pointer-events:none;opacity:0;box-shadow:0 4px 16px #172c5830}
+.hscroll-cue.play{animation:hscrollSwipeCue 1.5s ease-in-out 2}
+@keyframes hscrollSwipeCue{0%,100%{opacity:0;translate:0 0}20%,80%{opacity:1;translate:-12px 0}50%{opacity:1;translate:12px 0}}
+.tablewrap table{min-width:760px}
+.tablewrap th:first-child,.tablewrap td:first-child{position:sticky;left:0}
+.tablewrap th:first-child{z-index:3;background:#f7f9fd;box-shadow:2px 0 5px #18223512}
+.tablewrap td:first-child{z-index:2;background:#fff;box-shadow:2px 0 5px #1822350d}
+.tablewrap tbody tr:nth-child(even) td:first-child{background:#fbfcfe}
+@media(prefers-reduced-motion:reduce){.hscroll-cue.play{animation:none;opacity:1}}
+
+input,select{padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:white;max-width:100%}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.controls input{flex:1;min-width:180px}
+.example{background:#f7f9fd;border-left:4px solid var(--blue);padding:12px 14px;border-radius:8px;margin:10px 0}
+.parts{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:12px 0}.part{padding:8px 12px;border-radius:10px;background:#eaf0ff;color:#2147a8;font-weight:750}.part.root{background:#e5f6ee;color:#126548}.part.suffix{background:#fff0df;color:#98520b}.arrow{color:var(--muted)}
+.question{font-size:20px;font-weight:750;margin:12px 0}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{text-align:left;padding:13px;border:1px solid var(--line);border-radius:12px;background:white;cursor:pointer;font:inherit}.choice:hover{border-color:var(--blue);background:#f5f8ff}.choice.correct{border-color:#15966c;background:#e9f8f1}.choice.wrong{border-color:#d04444;background:#fff0ef}.feedback{padding:13px;border-radius:12px;margin-top:12px;background:#f2f5fa}.feedback.good{background:#e9f8f1;color:#126548}.feedback.bad{background:#fff0ef;color:#9b2424}
+.progress{height:8px;background:#e7ebf2;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--blue);width:0}
+.learn-category{margin:22px 0 28px;padding-top:4px}.learn-category-title{font-size:20px;margin:12px 0 4px;padding:10px 12px;border-left:5px solid var(--blue);background:#eef3ff;border-radius:8px}.learn-category:nth-of-type(2) .learn-category-title{border-left-color:#c27b22;background:#fff5e8}.learn-category:nth-of-type(3) .learn-category-title{border-left-color:#16805d;background:#eaf7f0}.wordgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.word{padding:13px;border:1px solid var(--line);border-radius:12px;background:white}.word b{font-size:17px}
+details{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;background:white}summary{cursor:pointer;font-weight:700}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:12px}
+@media(max-width:650px){.stats,.wordgrid{grid-template-columns:1fr}.choices{grid-template-columns:1fr}header{padding-top:22px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>英単語パーツ学習</h1><p>Prefix（接頭辞）・Root（語根）・Suffix（接尾辞）から、英単語の意味と品詞を読み解こう。</p></div></header>
+<main class="wrap">
+<nav aria-label="学習メニュー">
+<button class="active" data-tab="home">ホーム</button><button data-tab="learn">パーツを学ぶ</button><button data-tab="words">単語の分解</button><button data-tab="quiz">4択クイズ</button><button data-tab="list">一覧・検索</button>
+</nav>
+<section id="home" class="panel active">
+<div class="card"><h2>パーツを知れば、知らない単語も推測できる</h2>
+<p>英単語は、<b>接頭辞（Prefix）・語根（Root）・接尾辞（Suffix）</b>に分けて考えると、意味を推測しやすくなります。</p>
+<div class="parts"><span class="part">dis-<br><small>反対・否定</small></span><span class="part root">agree<br><small>同意する</small></span><span class="part suffix">-ment<br><small>名詞化</small></span></div>
+<p><b>disagreement</b> = dis-（反対）+ agree（同意する）+ -ment（名詞化）→「意見の不一致」</p>
+<p class="muted">接頭辞は意味の方向、語根は中心的な意味、接尾辞は品詞や意味の手がかりになります。</p></div>
+<div class="card"><h2>学習記録</h2><div class="stats"><div class="stat"><span class="small">回答数</span><strong id="total">0</strong></div><div class="stat"><span class="small">正解数</span><strong id="correct">0</strong></div><div class="stat"><span class="small">正答率</span><strong id="rate">0%</strong></div></div><p class="small">記録はこのブラウザ内に保存されます。</p><button class="btn" id="reset">学習記録をリセット</button></div>
+<div class="card"><h2>おすすめの学習順</h2><ol><li>まず頻出の接頭辞・接尾辞を覚える</li><li>語根で単語の中心的な意味をつかむ</li><li>単語をパーツに分けて意味を推測する</li><li>4択クイズで定着させる</li></ol></div>
+</section>
+<section id="learn" class="panel"><div class="card"><h2>パーツを学ぶ</h2><p class="muted">高校英語・大学受験・英検・TOEICで役立つ代表例を分野別に整理しています。意味は代表的な用法です。</p><div id="learnContent"></div></div></section>
+<section id="words" class="panel"><div class="card"><h2>単語を分解して理解する</h2><p class="muted">パーツごとの役割を確認しながら、単語全体の意味を推測しましょう。</p><div id="wordExamples"></div></div></section>
+<section id="quiz" class="panel"><div class="card"><h2>4択クイズ</h2><p class="muted">10問をランダムに出題します。回答後に正解と解説が表示されます。</p><div class="progress"><span id="bar"></span></div><p id="qcount" class="small">開始前</p><div id="quizArea"><button class="btn primary" id="startQuiz">クイズを始める</button></div></div></section>
+<section id="list" class="panel"><div class="card"><h2>パーツ一覧・検索</h2><div class="controls"><input id="search" placeholder="例：否定、-tion、unhappy で検索"><select id="filter"><option value="all">すべて</option><option value="Prefix">接頭辞</option><option value="Root">語根</option><option value="Suffix">接尾辞</option></select></div><div class="tablewrap"><table><thead><tr><th>種類</th><th>パーツ</th><th>意味・働き</th><th>例</th><th>例の意味</th><th>注意・注記</th></tr></thead><tbody id="listBody"></tbody></table></div></div></section>
+</main><footer>学習用の代表例を掲載しています。語源・意味には例外や歴史的な変化があります。</footer>
+<script>
+const data = [
+["Prefix","un-","～でない・反対","unhappy","不幸な","否定・反対"],["Prefix","in-","～でない","incorrect","不正確な","否定・反対"],["Prefix","im-","～でない","impossible","不可能な","否定・反対"],["Prefix","il-","～でない","illegal","違法な","否定・反対"],["Prefix","ir-","～でない","irregular","不規則な","否定・反対"],["Prefix","dis-","否定・反対","disagree","反対する","否定・反対"],["Prefix","non-","非～","nonfiction","ノンフィクション","否定・反対"],["Prefix","mis-","誤って","misunderstand","誤解する","否定・反対"],["Prefix","anti-","反～","antiwar","反戦の","否定・反対"],["Prefix","de-","反対・除去・低下","decrease","減少する","否定・反対"],
+["Prefix","mono-","1つ","monologue","独白","数・数量"],["Prefix","uni-","1つ","uniform","制服","数・数量"],["Prefix","bi-","2つ","bicycle","自転車","数・数量"],["Prefix","di-","2つ","dioxide","二酸化物","数・数量"],["Prefix","tri-","3つ","triangle","三角形","数・数量"],["Prefix","quad-","4つ","quadruple","4倍にする","数・数量"],["Prefix","multi-","多くの","multicultural","多文化の","数・数量"],["Prefix","poly-","多くの","polygon","多角形","数・数量"],["Prefix","semi-","半分","semicircle","半円","数・数量"],["Prefix","hemi-","半分","hemisphere","半球","数・数量"],
+["Prefix","pre-","前の・前もって","preview","予告・下見","時間・順序"],["Prefix","post-","後の","postgraduate","大学院の","時間・順序"],["Prefix","re-","再び","rewrite","書き直す","時間・順序"],["Prefix","fore-","前もって","forecast","予測する","時間・順序"],["Prefix","ex-","前の","ex-president","前大統領","時間・順序"],["Prefix","mid-","中間の","midnight","真夜中","時間・順序"],["Prefix","pro-","前へ・賛成","progress","進歩","時間・順序・その他"],
+["Prefix","inter-","～の間","international","国際的な","位置・方向"],["Prefix","intra-","～の内部","intranet","イントラネット","位置・方向"],["Prefix","trans-","横切って・越えて","transport","輸送する","位置・方向"],["Prefix","sub-","下に","subway","地下鉄","位置・方向"],["Prefix","super-","上に・超えて","superstar","スーパースター","位置・方向"],["Prefix","over-","過度に・上に","overwork","働きすぎる","位置・方向"],["Prefix","under-","下に・不足","underground","地下の","位置・方向"],["Prefix","extra-","外の・追加の","extraordinary","並外れた","位置・方向"],["Prefix","exo-","外側の","exoskeleton","外骨格","位置・方向"],["Prefix","en- / em-","～にする・中に入れる","enlarge","大きくする","位置・方向"],
+["Prefix","auto-","自分自身","automobile","自動車","その他"],["Prefix","co-","共に","cooperate","協力する","その他"],["Prefix","con- / com-","共に・一緒に","connect","接続する","その他"],["Prefix","counter-","反対・対抗","counterattack","反撃","その他"],["Prefix","tele-","遠く","telephone","電話","その他"],["Prefix","micro-","小さい","microscope","顕微鏡","その他"],["Prefix","macro-","大きい","macroeconomics","マクロ経済学","その他"],["Prefix","hyper-","過度の","hyperactive","活動過多の","その他"],["Prefix","hypo-","不足・下","hypothermia","低体温症","その他"],
+["Suffix","-tion","動作・状態（名詞）","education","教育","名詞"],["Suffix","-sion","動作・状態（名詞）","decision","決定","名詞"],["Suffix","-ment","動作・結果（名詞）","development","発展","名詞"],["Suffix","-ness","性質・状態（名詞）","kindness","親切","名詞"],["Suffix","-ity","性質・状態（名詞）","ability","能力","名詞"],["Suffix","-ty","性質・状態（名詞）","safety","安全","名詞"],["Suffix","-ance","状態・行為（名詞）","importance","重要性","名詞"],["Suffix","-ence","状態・性質（名詞）","difference","違い","名詞"],["Suffix","-er","人・道具（名詞）","teacher","教師","名詞"],["Suffix","-or","人・もの（名詞）","actor","俳優","名詞"],["Suffix","-ist","専門家・主義者（名詞）","scientist","科学者","名詞"],["Suffix","-ism","主義・思想（名詞）","capitalism","資本主義","名詞"],["Suffix","-ship","身分・関係（名詞）","friendship","友情","名詞"],["Suffix","-hood","状態・期間（名詞）","childhood","子供時代","名詞"],["Suffix","-dom","状態・領域（名詞）","freedom","自由","名詞"],
+["Suffix","-ful","～に満ちた（形容詞）","beautiful","美しい","形容詞"],["Suffix","-less","～がない（形容詞）","careless","不注意な","形容詞"],["Suffix","-able","～できる（形容詞）","readable","読める","形容詞"],["Suffix","-ible","～できる（形容詞）","possible","可能な","形容詞"],["Suffix","-al","～に関する（形容詞）","natural","自然の","形容詞"],["Suffix","-ic","～の性質を持つ（形容詞）","historic","歴史上重要な","形容詞"],["Suffix","-ical","～に関する（形容詞）","historical","歴史に関する","形容詞"],["Suffix","-ous","～に満ちた（形容詞）","dangerous","危険な","形容詞"],["Suffix","-ive","～の性質がある（形容詞）","active","活動的な","形容詞"],["Suffix","-ary","～に関する（形容詞）","necessary","必要な","形容詞"],["Suffix","-y","～の性質がある（形容詞）","healthy","健康な","形容詞"],["Suffix","-ish","～のような（形容詞）","childish","子供っぽい","形容詞"],
+["Suffix","-ize","～化する（動詞）","realize","理解する・実現する","動詞"],["Suffix","-ise","～化する（動詞）","organise","組織する","動詞"],["Suffix","-ify","～にする（動詞）","simplify","簡単にする","動詞"],["Suffix","-en","～にする（動詞）","strengthen","強化する","動詞"],["Suffix","-ate","～する（動詞）","activate","活性化する","動詞"],["Suffix","-ly","～に（副詞）","quickly","速く","副詞"],["Suffix","-ward","～の方向へ（副詞・形容詞）","forward","前方へ","副詞"],["Suffix","-wise","～の方法・方向で（副詞）","clockwise","時計回りに","副詞"],
+["Root","port","運ぶ","transport","輸送する","語根"],["Root","dict","言う・話す","dictate","口述する","語根"],["Root","spect","見る","inspect","検査する","語根"],["Root","struct","組み立てる","construct","建設する","語根"],["Root","scrib / script","書く","describe","描写する","語根"],["Root","aud","聞く","audience","聴衆","語根"],["Root","bio","生命","biology","生物学","語根"],["Root","tele","遠く","telephone","電話","語根"],
+// 追加：接頭辞（語源・用法に幅があるものは注記を併記）
+["Prefix","a-","～がない・～でない","atypical","典型的でない","その他","ギリシャ語系の語で用いられる形。すべての a- 始まりの語を否定の接頭辞と分析できるわけではありません。"],
+["Prefix","an-","～がない・～でない","anhydrous","無水の","その他","a- の異形として主に母音の前に現れます。医学・科学系語彙に多く、一般語すべてに当てはまる規則ではありません。"],
+["Prefix","ab- / abs-","～から離れて","abduct","連れ去る","その他","ラテン語由来で「離れて」が基本義。abduct は ab-（離れて）＋ duct（導く）に由来します。abs- は一部の語に現れる異形です。"],
+["Prefix","ad-","～の方へ・～に向かって","adjoin","隣接する","その他","後続音に同化して ac-, af-, ag-, al-, ap-, ar-, as-, at- などの形になることがあります。すべてを見た目だけで分解しないでください。"],
+["Prefix","circum-","周囲に・周りを","circumvent","回避する","その他","ラテン語由来。「周囲を回る」が比喩的に「回避する」へ発展した語です。"],
+["Prefix","peri-","周囲に","perimeter","周囲・外周","位置・方向","ギリシャ語由来。「周囲」が基本義。医学・科学系の用語にも多く使われます。"],
+["Prefix","epi-","上に・表面に","epidermis","表皮","位置・方向","ギリシャ語由来。「上に・表面に」。epidemic など、現代語では意味が直感的でない語もあります。"],
+["Prefix","endo-","内部に・内側の","endoscope","内視鏡","位置・方向","ギリシャ語由来。主に専門語・科学語彙で使われます。"],
+["Prefix","dys-","不良・困難・異常","dysfunction","機能障害","その他","ギリシャ語由来。単純な否定（not）ではなく、「うまく働かない・困難・異常」を表します。"],
+["Prefix","eu-","良い・正常な","eulogy","賛辞","その他","ギリシャ語由来。「良い」。eulogy は語源的に「良い言葉」に関係します。"],
+["Prefix","mal-","悪い・不良な","malfunction","故障","その他","ラテン語由来。malfunction は「正常に機能しないこと」。"],
+["Prefix","pseudo-","偽の・見せかけの","pseudonym","偽名","その他","ギリシャ語由来。pseudo- が付く語は「本物ではない・見かけ上の」という意味を加えます。"],
+["Prefix","neo-","新しい・新～","neologism","新語","時間・順序","ギリシャ語由来。neologism は neo-（新しい）＋ log（言葉）に由来します。"],
+["Prefix","pan-","すべての・全体の","pandemic","世界的大流行","その他","ギリシャ語由来。pandemic は「全体の人々に広がる」という語形成に関係します。"],
+["Prefix","omni-","すべての","omnipotent","全能の","その他","ラテン語由来。omni- は「すべて」を表します。"],
+["Prefix","retro-","後ろへ・過去へ","retrospect","回顧する","時間・順序","ラテン語由来。「後ろを振り返る」から「過去を回顧する」の意味になります。"],
+["Prefix","ultra-","～を超えて・極端に","ultraviolet","紫外線の","位置・方向","ラテン語由来。「向こう側・超えて」。ultraviolet は可視光の紫より外側の光を指します。"],
+["Prefix","para-","傍らに・並行して","parallel","平行な","位置・方向","ギリシャ語由来。文脈により「傍ら」「並行」「通常から外れた」など意味に幅があります。"],
+["Prefix","vice-","副・代理の","vice-president","副社長・副大統領","その他","vice-president のようにハイフン付きで使われることが多い語形成要素です。通常の自由な接頭辞と同じ扱いには注意。"],
+["Prefix","bene-","良い・善い","benevolent","慈悲深い","その他","ラテン語由来の結合形。bene- を含む語は benevolent など限られた語彙で覚えるのが安全です。"],
+["Prefix","arch-","主要な・最高位の","archrival","最大のライバル","その他","この意味の arch- は「主要な・第一の」。arch- には「古代の」を表す別系統の用法もあり、architecture の arch- と同一視しないでください。"],
+// 追加：接尾辞
+["Suffix","-age","行為・結果・状態・集合など（名詞）","marriage","結婚","名詞","意味の幅が広い名詞語尾です。すべての -age で終わる語が現代英語で生産的に分解できるわけではありません。"],
+["Suffix","-cy","状態・性質・地位（名詞）","accuracy","正確さ","名詞","privacy, accuracy などに見られます。語幹側の綴りが変化する場合があります。"],
+["Suffix","-ee","行為を受ける人・対象（名詞）","employee","従業員","名詞","employee は雇用される側。-er が行為者を表す語と対比できる場合がありますが、常に対になるわけではありません。"],
+["Suffix","-ery","場所・職業・行為・集合（名詞）","bakery","パン屋","名詞","bakery はパンを作る・売る場所。語によって意味が異なるため「～所」とだけ暗記しないでください。"],
+["Suffix","-let","小さいもの・小型のもの（名詞）","booklet","小冊子","名詞","指小辞です。必ず物理的に小さいことだけを表すとは限りません。"],
+["Suffix","-th","状態・性質・程度（名詞）","growth","成長","名詞","strong→strength のように語幹の綴り・音が変わる例があります。すべての -th 語を単純に分解できるわけではありません。"],
+["Suffix","-tude","状態・性質・程度（名詞）","altitude","高度","名詞","比較的限られた語に見られる語尾です。一般的な新語形成に自由に使える接尾辞ではありません。"],
+["Suffix","-ure","行為・結果・状態（名詞）","failure","失敗","名詞","意味の幅が広く、語によっては語源的な分解が学習者にとって明瞭でない場合があります。"],
+["Suffix","-ant","人・もの／～の性質を持つ（名詞・形容詞）","assistant","補助者","名詞","assistant では人を表す名詞語尾。important のように形容詞にも現れるため、-ant を常に名詞化と決めつけないでください。"],
+["Suffix","-ent","人・もの／～の性質を持つ（名詞・形容詞）","student","学生","名詞","student では人を表す名詞語尾。different など形容詞にも現れます。語尾だけで品詞を断定しないでください。"],
+["Suffix","-ess","女性を表す人名詞語尾","actress","女優","名詞","歴史的に女性を明示する語尾。現代英語では actor など性別を限定しない語が好まれる場面も多く、使用は語ごとに確認してください。"],
+["Suffix","-ed","過去・完了の分詞形／～した状態の形容詞","talented","才能のある","形容詞","主に屈折語尾として動詞の過去形・過去分詞を作ります。talented のように形容詞的にも使われますが、-ness 等の派生接尾辞とは区別してください。"],
+["Suffix","-ing","進行形・動名詞・現在分詞を作る語尾","interesting","興味深い","形容詞","主に屈折語尾。動名詞・現在分詞の -ing と、形容詞化した interesting などを区別してください。"],
+["Suffix","-en","～製の・～でできた（形容詞）","wooden","木製の","形容詞","wooden の -en は形容詞語尾。既存登録の動詞化 -en（strengthen）とは働きが異なります。"],
+["Suffix","-like","～のような（形容詞）","childlike","子供のような","形容詞","名詞に付いて類似を表します。childlike は肯定的・中立的にも使われますが childish は否定的になりやすいなど、語ごとのニュアンスに注意。"],
+["Suffix","-proof","～を通さない・～に耐える（形容詞）","waterproof","防水の","形容詞","複合語的な形容詞形成要素です。「完全に防ぐ」とは限らず、製品説明では性能条件の確認が必要です。"],
+["Suffix","-free","～を含まない・～がない（形容詞）","sugar-free","無糖の","形容詞","複合語的な形容詞形成要素。表示上の「free」は必ずしも絶対的なゼロを保証するとは限りません。"],
+["Suffix","-some","～の性質を持つ・～を引き起こす（形容詞）","troublesome","厄介な","形容詞","handsome, troublesome など語ごとに意味が異なり、常に同じ日本語訳を当てられるわけではありません。"],
+// 追加：語根・結合形（ギリシャ語・ラテン語由来を含む）
+["Root","act / ag","行う・動かす","action / agent","行動／行為者","語根","act は action など、ag は agent などに見られる関連形。語によって形が変わり、すべての綴りを機械的に置き換えられるわけではありません。"],
+["Root","cred","信じる・信用する","credible","信頼できる","語根","ラテン語 credere（信じる）に由来。credit, incredible などにも現れます。"],
+["Root","rupt","壊す・破る","interrupt","中断する","語根","ラテン語 rumpere（壊す）に由来。interrupt, erupt, rupture などに見られます。"],
+["Root","mit / miss","送る・放つ","transmit / mission","送信する／任務","語根","ラテン語 mittere（送る）に由来する関連形。transmit, submit, mission などで形が異なります。"],
+["Root","duc / duct","導く・連れて行く","conduct / educate","導く・指揮する／教育する","語根","ラテン語 ducere（導く）に由来。conduct, introduce, reduce などで形が変化します。"],
+["Root","ject","投げる","reject","拒絶する","語根","ラテン語 jacere（投げる）に由来。reject, inject, project など。意味は「投げる」から比喩的に広がっています。"],
+["Root","form","形・形作る","transform","変形させる","語根","ラテン語 forma（形）に由来。名詞・動詞の両方の語形成に関係します。"],
+["Root","tract","引く・引っぱる","attract","引きつける","語根","ラテン語 trahere（引く）に由来。attract, subtract, contract など。"],
+["Root","ten / tain","保つ・持つ","maintain","維持する","語根","ラテン語 tenere（保つ・持つ）に由来する関連形。retain, contain, maintain など。"],
+["Root","pend / pens","吊るす・重さを量る","pendulum","振り子","語根","pend は「吊るす」、pens は「量る・支払う」などに関係。depend と compensate では意味の発展が異なるため、同じ日本語訳に固定しないでください。"],
+["Root","vis / vid","見る","visible / video","目に見える／映像","語根","ラテン語 videre（見る）に由来する関連形。visible, vision, video, provide など。"],
+["Root","phon","音・声","telephone","電話","語根","ギリシャ語 phōnē（音・声）に由来。telephone は tele-（遠く）＋ phon（音）に関係します。"],
+["Root","graph / gram","書く・記録する／書かれたもの","photograph / diagram","写真／図表","語根","ギリシャ語 graphein（書く）に由来。graph は書く・記録する側、-gram は記録・書かれたものを表す語形成要素として現れます。"],
+["Root","geo","地球・土地","geography","地理","語根","ギリシャ語 gē（地球・土地）に由来。geography, geology など。"],
+["Root","chron","時間","chronology","年代順・年代記","語根","ギリシャ語 chronos（時間）に由来。chronology, chronic など。"],
+["Root","therm","熱","thermometer","温度計","語根","ギリシャ語 thermē（熱）に由来。thermometer は therm（熱）＋ meter（測定）に関係します。"],
+["Root","hydro","水","hydrogen","水素","語根","ギリシャ語 hydōr（水）に由来。hydrogen の語源的構成は「水を生む」に関係し、現代の元素名の意味を単純に「水」と訳さないでください。"],
+["Root","photo","光","photosynthesis","光合成","語根","ギリシャ語 phōs / phōt-（光）に由来。photo- は複合語の前部要素としても使われます。"],
+["Root","manu","手","manual","手の・手動の","語根","ラテン語 manus（手）に由来。manual, manufacture など。manufacture は歴史的な語形成を含み、単純な現代語の足し算ではありません。"],
+["Root","ped / pod","足","pedestrian","歩行者","語根","ped はラテン語、pod はギリシャ語由来の「足」。pedal と podiatry のように由来・形が異なります。ped は「子ども」を表す別のギリシャ語要素の場合もあるため注意。"],
+["Root","cycl","円・輪","bicycle","自転車","語根","ギリシャ語 kyklos（円・輪）に由来。bicycle, cycle など。"],
+["Root","path","感情・苦しみ・病気","sympathy","同情","語根","ギリシャ語 pathos に由来し、文脈により「感情」「苦しみ」「病気」など幅があります。pathology では病理を表します。"],
+["Root","psych","心・精神","psychology","心理学","語根","ギリシャ語 psychē（心・精神・魂）に由来。psychology, psychiatrist など。"],
+["Root","log / -logy","言葉・学問／～学","dialogue","対話","語根","log は「言葉・話」に関係し、-logy は「～についての学問・論述」を表す結合形です。biology の -logy を単独の一般的な接尾辞と混同しないでください。"],
+["Root","scop / -scope","見る・観察する／観察器具","microscope","顕微鏡","語根","scop は「見る」、-scope は「見るための器具」を表す結合形。microscope, telescope など。" ]
+];
+const examples=[
+{word:"unhappy",parts:[["un-","接頭辞"],["happy","語幹"]],meaning:"不幸な",explain:"un- は「～でない」を表します。"},
+{word:"rewrite",parts:[["re-","接頭辞"],["write","語幹"]],meaning:"書き直す",explain:"re- は「再び」を表します。"},
+{word:"impossible",parts:[["im-","接頭辞"],["possible","語幹"]],meaning:"不可能な",explain:"im- は in- の形の一つで「～でない」を表します。"},
+{word:"international",parts:[["inter-","接頭辞"],["nation","語根・語幹"],["-al","接尾辞"]],meaning:"国際的な",explain:"inter- は「～の間」、-al は「～に関する」という形容詞語尾です。"},
+{word:"transportation",parts:[["trans-","接頭辞"],["port","語根"],["-ation","接尾辞"]],meaning:"輸送",explain:"trans- は「越えて」、port は「運ぶ」に関係します。"},
+{word:"disagreement",parts:[["dis-","接頭辞"],["agree","語幹"],["-ment","接尾辞"]],meaning:"意見の不一致",explain:"dis- は反対・否定、-ment は名詞を作ります。"},
+{word:"kindness",parts:[["kind","語幹"],["-ness","接尾辞"]],meaning:"親切",explain:"-ness は形容詞などから性質・状態を表す名詞を作ります。"},
+{word:"modernization",parts:[["modern","語幹"],["-ize","接尾辞"],["-ation","接尾辞"]],meaning:"近代化",explain:"-ize は動詞化、-ation は動作・過程を表す名詞化に関係します。"}
+];
+const priority=[["un-","否定"],["dis-","反対"],["in-","否定"],["re-","再び"],["pre-","前"],["post-","後"],["inter-","間"],["trans-","越えて"],["sub-","下"],["multi-","多数"],["-tion","名詞"],["-ment","名詞"],["-ness","名詞"],["-ity","名詞"],["-er","人・もの"],["-ful","～に満ちた"],["-less","～がない"],["-able","可能"],["-al","形容詞"],["-ly","副詞"]];
+const groups=["否定・反対","数・数量","時間・順序","位置・方向","その他","名詞","形容詞","動詞","副詞","語根"];
+function renderLearn(){
+  const categories = [
+    {
+      title: "接頭辞（Prefix）",
+      description: "単語の前につき、意味の方向や位置、数量などを加えます。",
+      type: "Prefix",
+      groups: ["否定・反対","数・数量","時間・順序","位置・方向","その他"]
+    },
+    {
+      title: "接尾辞（Suffix）",
+      description: "単語の後ろにつき、品詞や意味を変化させます。派生接尾辞と、-ed・-ing などの屈折語尾は注記で区別しています。",
+      type: "Suffix",
+      groups: ["名詞","形容詞","動詞","副詞"]
+    },
+    {
+      title: "語根（Root）",
+      description: "単語の中心となる意味を担う部分です。語根のほか、ギリシャ語・ラテン語由来の結合形も含みます。",
+      type: "Root",
+      groups: ["語根"]
+    }
+  ];
+
+  let out = "";
+  for(const category of categories){
+    out += `<section class="learn-category"><h3 class="learn-category-title">${category.title}</h3><p class="muted">${category.description}</p>`;
+    for(const group of category.groups){
+      let rows = data.filter(x => x[0] === category.type && x[5] === group);
+      if(!rows.length) continue;
+      const table = `<div class="tablewrap"><table><thead><tr><th>パーツ</th><th>意味・働き</th><th>例単語</th><th>意味</th><th>注意・注記</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${x[1]}</b></td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td><td>${x[6] || "—"}</td></tr>`).join("")}</tbody></table></div>`;
+      out += `<details class="learn-group"><summary>${group}（${rows.length}項目）</summary>${table}</details>`;
+    }
+    out += `</section>`;
+  }
+
+  out += `<h3>まず覚えたい重要20項目</h3><div class="tablewrap"><table><thead><tr><th>接頭辞10個</th><th>接尾辞10個</th></tr></thead><tbody>${Array.from({length:10},(_,i)=>`<tr><td><b>${priority[i][0]}</b>（${priority[i][1]}）</td><td><b>${priority[i+10][0]}</b>（${priority[i+10][1]}）</td></tr>`).join("")}</tbody></table></div>`;
+  document.getElementById("learnContent").innerHTML=out;
+}
+function renderExamples(){document.getElementById("wordExamples").innerHTML=examples.map(e=>`<div class="example"><b>${e.word}</b> — ${e.meaning}<div class="parts">${e.parts.map(p=>`<span class="part ${p[1].includes("語根")?"root":p[1]==="接尾辞"?"suffix":""}">${p[0]}<br><small>${p[1]}</small></span>`).join('<span class="arrow">+</span>')}</div><span class="muted">${e.explain}</span></div>`).join("")+`<h3>覚え方のポイント</h3><ul><li><b>接頭辞：</b>単語の意味の方向を推測する</li><li><b>語根：</b>単語の中心的な意味をつかむ</li><li><b>接尾辞：</b>品詞や意味を判断する</li></ul>`}
+function renderList(){let q=document.getElementById("search").value.toLowerCase(),f=document.getElementById("filter").value;let rows=data.filter(x=>(f==="all"||x[0]===f)&&x.join(" ").toLowerCase().includes(q));document.getElementById("listBody").innerHTML=rows.map(x=>`<tr><td>${x[0]==="Prefix"?"接頭辞":x[0]==="Root"?"語根":"接尾辞"}</td><td><b>${x[1]}</b></td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td><td>${x[6] || "—"}</td></tr>`).join("")||'<tr><td colspan="6">該当する項目はありません。</td></tr>'}
+
+function initHorizontalTables(){
+  document.querySelectorAll(".tablewrap").forEach((tableWrap)=>{
+    if(tableWrap.dataset.hscrollReady==="1") return;
+    tableWrap.dataset.hscrollReady="1";
+
+    const shell=document.createElement("div");
+    shell.className="hscroll-shell";
+    tableWrap.parentNode.insertBefore(shell,tableWrap);
+    shell.appendChild(tableWrap);
+
+    const fade=document.createElement("div");
+    fade.className="hscroll-fade";
+    fade.setAttribute("aria-hidden","true");
+    shell.appendChild(fade);
+
+    const cue=document.createElement("div");
+    cue.className="hscroll-cue";
+    cue.textContent="← 左右にスワイプ →";
+    cue.setAttribute("aria-hidden","true");
+    shell.appendChild(cue);
+
+    const hint=document.createElement("p");
+    hint.className="hscroll-hint";
+    hint.textContent="← 左右にスクロールできます →";
+    shell.appendChild(hint);
+
+    let cuePlayed=false;
+    function refresh(){
+      const max=tableWrap.scrollWidth-tableWrap.clientWidth;
+      const overflowing=max>2;
+      shell.classList.toggle("has-more-right",overflowing && tableWrap.scrollLeft<max-2);
+      hint.hidden=!overflowing;
+      fade.hidden=!overflowing;
+      cue.hidden=!overflowing;
+      if(!overflowing){
+        shell.classList.remove("has-more-right");
+      }
+    }
+    tableWrap.addEventListener("scroll",refresh,{passive:true});
+    if("ResizeObserver" in window){
+      const ro=new ResizeObserver(refresh);
+      ro.observe(tableWrap);
+      if(tableWrap.firstElementChild) ro.observe(tableWrap.firstElementChild);
+    } else {
+      window.addEventListener("resize",refresh);
+    }
+
+    // Show the swipe animation once when this table first becomes visible and is scrollable.
+    function playCueWhenVisible(){
+      refresh();
+      if(cuePlayed || hint.hidden) return;
+      cuePlayed=true;
+      cue.classList.add("play");
+      window.setTimeout(()=>cue.classList.remove("play"),3100);
+    }
+    if("IntersectionObserver" in window){
+      const io=new IntersectionObserver((entries)=>{
+        if(entries.some(entry=>entry.isIntersecting)){
+          playCueWhenVisible();
+          io.disconnect();
+        }
+      },{threshold:0.25});
+      io.observe(shell);
+    } else {
+      window.setTimeout(playCueWhenVisible,250);
+    }
+    refresh();
+  });
+}
+
+let stats=JSON.parse(localStorage.getItem("wordPartsStats")||'{"total":0,"correct":0}');
+function updateStats(){document.getElementById("total").textContent=stats.total;document.getElementById("correct").textContent=stats.correct;document.getElementById("rate").textContent=(stats.total?Math.round(stats.correct/stats.total*100):0)+"%";localStorage.setItem("wordPartsStats",JSON.stringify(stats))}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab))}));
+document.getElementById("search").addEventListener("input",renderList);document.getElementById("filter").addEventListener("change",renderList);
+document.getElementById("reset").addEventListener("click",()=>{if(confirm("学習記録をリセットしますか？")){stats={total:0,correct:0};updateStats()}});
+const quizPool=[
+["un- の主な意味は？",["再び","～でない","前もって","共に"],1,"unhappy の un- は「～でない」を表します。"],
+["re- が表す意味は？",["再び","下に","遠く","半分"],0,"rewrite は「再び書く」→書き直す、という意味です。"],
+["-ness は主にどの品詞を作る？",["動詞","副詞","名詞","前置詞"],2,"kindness のように、-ness は性質・状態を表す名詞を作ります。"],
+["-ly が作ることの多い品詞は？",["副詞","名詞","動詞","代名詞"],0,"quickly の -ly は副詞を作る代表的な接尾辞です。"],
+["port という語根の意味に最も近いものは？",["見る","書く","運ぶ","聞く"],2,"transport などの port は「運ぶ」に関係します。"],
+["inter- の意味は？",["下に","～の間","小さい","反対"],1,"international は「国と国の間」に関係する語です。"],
+["-able の意味に最も近いものは？",["～がない","～に関する","～できる","～の方向へ"],2,"readable は「読むことができる」という意味です。"],
+["disagreement の -ment の働きは？",["否定する","名詞を作る","副詞を作る","数を表す"],1,"-ment は動作・結果などを表す名詞を作ります。"],
+["trans- の代表的な意味は？",["越えて・横切って","1つ","半分","自分自身"],0,"transport は物をある場所から別の場所へ運ぶことです。"],
+["dict という語根の意味は？",["生命","言う・話す","組み立てる","見る"],1,"dictate（口述する）や predict（予測する）に見られる語根です。"],
+["-ful の意味は？",["～がない","～に満ちた","～の前","～の間"],1,"beautiful などの -ful は「～に満ちた」という意味を加えます。"],
+["sub- の意味は？",["上に","共に","下に","再び"],2,"subway は地下を走る鉄道です。"],
+["-tion は主に何を表す？",["名詞（動作・状態）","否定","比較級","副詞"],0,"education の -tion は動作・状態などを表す名詞語尾です。"],
+["multi- の意味は？",["1つ","2つ","多数の","半分"],2,"multicultural は「多文化の」という意味です。"],
+["spect という語根の意味は？",["見る","運ぶ","聞く","書く"],0,"inspect（検査する）などの spect は「見る」に関係します。"]
+];
+let current=[],idx=0,answered=false,score=0;
+function startQuiz(){current=[...quizPool].sort(()=>Math.random()-.5).slice(0,10);idx=0;score=0;showQuestion()}
+function showQuestion(){answered=false;let q=current[idx];document.getElementById("qcount").textContent=`第 ${idx+1} 問 / ${current.length} 問`;document.getElementById("bar").style.width=(idx/current.length*100)+"%";document.getElementById("quizArea").innerHTML=`<div class="question">${q[0]}</div><div class="choices">${q[1].map((c,i)=>`<button class="choice" data-i="${i}">${["A","B","C","D"][i]}. ${c}</button>`).join("")}</div><div id="feedback"></div>`;document.querySelectorAll(".choice").forEach(b=>b.addEventListener("click",()=>answer(Number(b.dataset.i))))}
+function answer(n){if(answered)return;answered=true;let q=current[idx],ok=n===q[2];if(ok)score++;stats.total++;if(ok)stats.correct++;updateStats();document.querySelectorAll(".choice").forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add("correct");else if(i===n)b.classList.add("wrong")});document.getElementById("feedback").innerHTML=`<div class="feedback ${ok?"good":"bad"}"><b>${ok?"正解！":"不正解"}</b><br>正解：${q[1][q[2]]}<br>${q[3]}</div><button class="btn primary" id="next" style="margin-top:12px">${idx===current.length-1?"結果を見る":"次の問題へ"}</button>`;document.getElementById("next").addEventListener("click",()=>{idx++;if(idx<current.length)showQuestion();else finishQuiz()})}
+function finishQuiz(){document.getElementById("bar").style.width="100%";document.getElementById("qcount").textContent="クイズ終了";document.getElementById("quizArea").innerHTML=`<h3>結果：10問中 ${score} 問正解</h3><p>${score>=8?"よくできました！":score>=5?"いい調子です。間違えた項目を復習しましょう。":"解説を見直して、もう一度挑戦しましょう。"}</p><button class="btn primary" id="again">もう一度挑戦</button>`;document.getElementById("again").addEventListener("click",startQuiz)}
+document.getElementById("startQuiz").addEventListener("click",startQuiz);
+renderLearn();renderExamples();renderList();initHorizontalTables();updateStats();
+
+const hscrollMutationObserver=new MutationObserver(()=>{
+  initHorizontalTables();
+});
+hscrollMutationObserver.observe(document.querySelector("main"),{childList:true,subtree:true});
+
+</script></body></html>
